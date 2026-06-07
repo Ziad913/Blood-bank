@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Bank - Dashboard</title>
+    <link rel="stylesheet" href="../css/dashboard-style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-icon">🩸</span>
+                <h2>Blood <span>Bank</span></h2>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item active">
+                    <span class="menu-icon">📊</span> Dashboard
+                </a>
+                <a href="donors.html" class="menu-item">
+                    <span class="menu-icon">👥</span> Donors Management
+                </a>
+                <a href="inventory.html" class="menu-item">
+                    <span class="menu-icon">📦</span> Blood Inventory
+                </a>
+                <a href="requests.html" class="menu-item">
+                    <span class="menu-icon">🚨</span> Blood Requests
+                </a>
+                <a href="alerts.html" class="menu-item">
+                    <span class="menu-icon">🔔</span> System Alerts
+                </a>
+                <a href="setting.html" class="menu-item">
+                    <span class="menu-icon">⚙️</span> Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">👤</div>
+                <div class="user-info">
+                    <h4 id="sidebarAdminName">Dr. Ahmed Hassan</h4>
+                    <p>System Admin</p>
+                </div>
+                <a href="../index.html" class="btn-logout" title="Logout">🚪</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="main-header">
+                <div class="header-title">
+                    <h1>Dashboard Overview</h1>
+                    <p class="welcome-msg">Welcome back, Dr. Ahmed! Here is today's summary.</p>
+                </div>
+                <div class="header-actions">
+                    <div class="date-display" id="currentDate">📅 Saturday, May 16, 2026</div>
+
+                    <a href="alerts.html" class="notifications-badge" title="Active Alerts" style="text-decoration: none;">
+                        🔔 <span class="badge" id="alertsCount">0</span>
+                    </a>
+                </div>
+            </header>
+
+            <section class="stats-grid">
+                <div class="card stat-card">
+                    <div class="stat-info">
+                        <h3>Total Blood Bags</h3>
+                        <p class="stat-number">120</p>
+                    </div>
+                    <div class="stat-icon icon-bags">🩸</div>
+                </div>
+
+                <div class="card stat-card">
+                    <div class="stat-info">
+                        <h3>Registered Donors</h3>
+                        <p class="stat-number">85</p>
+                    </div>
+                    <div class="stat-icon icon-donors">👥</div>
+                </div>
+
+                <div class="card stat-card">
+                    <div class="stat-info">
+                        <h3>Active Requests</h3>
+                        <p class="stat-number">12</p>
+                    </div>
+                    <div class="stat-icon icon-requests">🚨</div>
+                </div>
+
+                <div class="card stat-card critical">
+                    <div class="stat-info">
+                        <h3>Expiring Soon</h3>
+                        <p class="stat-number">5</p>
+                    </div>
+                    <div class="stat-icon icon-alerts">⚠️</div>
+                </div>
+            </section>
+
+            <section class="charts-grid">
+                <div class="chart-container" style="position: relative; height:40vh; width:100%">
+                    <h3>Blood Type Distribution</h3>
+                    <canvas id="bloodDistributionChart"></canvas>
+                </div>
+
+                <div class="card chart-box">
+                    <h3>Recent Emergency Requests</h3>
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Hospital</th>
+                                    <th>Blood Type</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentRequestsTable">
+                                <tr>
+                                    <td colspan="5" style="text-align: center; color: var(--text-gray);">Loading recent requests...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="../js/dashboard.js"></script>
+
+</body>
+</html>

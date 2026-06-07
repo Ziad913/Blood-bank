@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Bank - System Alerts</title>
+    <link rel="stylesheet" href="../css/alerts-style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-icon">🩸</span>
+                <h2>Blood <span>Bank</span></h2>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <span class="menu-icon">📊</span> Dashboard
+                </a>
+                <a href="donors.html" class="menu-item">
+                    <span class="menu-icon">👥</span> Donors Management
+                </a>
+                <a href="inventory.html" class="menu-item">
+                    <span class="menu-icon">📦</span> Blood Inventory
+                </a>
+                <a href="requests.html" class="menu-item">
+                    <span class="menu-icon">🚨</span> Blood Requests
+                </a>
+                <a href="alerts.html" class="menu-item active">
+                    <span class="menu-icon">🔔</span> System Alerts
+                </a>
+                <a href="setting.html" class="menu-item">
+                    <span class="menu-icon">⚙️</span> Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">👤</div>
+                <div class="user-info">
+                    <h4 id="sidebarAdminName">Dr. Ahmed Hassan</h4>
+                    <p>System Admin</p>
+                </div>
+                <a href="../index.html" class="btn-logout" title="Logout">🚪</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="main-header">
+                <div class="header-title">
+                    <h1>System Alerts Center</h1>
+                    <p class="welcome-msg">Critical system notifications requiring immediate administrative actions.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-primary" id="markAllReadBtn">🧹 Clear All Notifications</button>
+                </div>
+            </header>
+
+            <section class="alerts-container" id="alertsContainer">
+                <div class="loading-alerts">🔄 Loading live system alerts...</div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="../js/alerts.js"></script>
+</body>
+</html>

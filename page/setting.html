@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Bank - Settings</title>
+    <link rel="stylesheet" href="../css/setting.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-icon">🩸</span>
+                <h2>Blood <span>Bank</span></h2>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <span class="menu-icon">📊</span> Dashboard
+                </a>
+                <a href="donors.html" class="menu-item">
+                    <span class="menu-icon">👥</span> Donors Management
+                </a>
+                <a href="inventory.html" class="menu-item">
+                    <span class="menu-icon">📦</span> Blood Inventory
+                </a>
+                <a href="requests.html" class="menu-item">
+                    <span class="menu-icon">🚨</span> Blood Requests
+                </a>
+                <a href="alerts.html" class="menu-item">
+                    <span class="menu-icon">🔔</span> System Alerts
+                </a>
+                <a href="setting.html" class="menu-item active">
+                    <span class="menu-icon">⚙️</span> Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">👤</div>
+                <div class="user-info">
+                    <h4 id="sidebarAdminName">Dr. Ahmed Hassan</h4>
+                    <p>System Admin</p>
+                </div>
+                <a href="../index.html" class="btn-logout" title="Logout">🚪</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="main-header">
+                <div class="header-title">
+                    <h1>System Settings</h1>
+                    <p class="welcome-msg">Configure blood bank thresholds, profile, and system rules.</p>
+                </div>
+                <div class="header-actions">
+                    <div class="date-display" id="currentDate">📅 Loading Date...</div>
+                    <a href="alerts.html" class="notifications-badge" title="Active Alerts" style="text-decoration: none;">
+                        🔔 <span class="badge" id="alertsCount">0</span>
+                    </a>
+                </div>
+            </header>
+
+            <form id="settingsForm" class="settings-grid">
+    
+                <div class="card settings-card">
+                    <h3>👤 Update My Profile & Password</h3>
+
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" id="adminName" value="Dr. Ahmed Hassan" required>
+                    </div>
+                
+                    <div class="form-group" style="margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 15px;">
+                        <label style="color: var(--secondary-red);">🔒 Change Password</label>
+                    </div>
+                
+                    <div class="form-group">
+                        <label>Current Password</label>
+                        <input type="password" id="currentPassword" placeholder="Enter current password">
+                    </div>
+                
+                    <div class="form-group">
+                        <label>New Password</label>
+                        <input type="password" id="newPassword" placeholder="Enter new password">
+                    </div>
+                
+                    <div class="form-group">
+                        <label>Confirm New Password</label>
+                        <input type="password" id="confirmPassword" placeholder="Confirm new password">
+                    </div>
+                
+                    <div class="form-actions" style="margin-top: 20px;">
+                        <button type="button" id="btnUpdateProfile" class="btn-save-settings">💾 Update Profile</button>
+                    </div>
+                </div>
+            
+                <div class="card settings-card">
+                    <h3>➕ Add New Admin</h3>
+
+                    <div class="form-group">
+                        <label>New Admin Full Name</label>
+                        <input type="text" id="newAdminName" placeholder="e.g., Dr. Ziad Ashraf" required>
+                    </div>
+                
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="newAdminEmail" placeholder="e.g., ziad@bloodbank.com" required>
+                    </div>
+                
+                    <div class="form-group">
+                        <label>Assign Password</label>
+                        <input type="password" id="newAdminPassword" placeholder="Enter temporary password" required>
+                    </div>
+                
+                    <div class="form-actions" style="margin-top: 65px;">
+                        <button type="button" id="btnAddAdmin" class="btn-save-settings" style="background: #28a745;">➕ Add Admin</button>
+                    </div>
+                </div>
+            
+            </form>
+
+        </main>
+    </div>
+
+    <script src="../js/setting.js"></script>
+</body>
+</html>

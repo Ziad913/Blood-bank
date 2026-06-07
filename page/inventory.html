@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Bank - Inventory Management</title>
+    <link rel="stylesheet" href="../css/inventory-style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-icon">🩸</span>
+                <h2>Blood <span>Bank</span></h2>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <span class="menu-icon">📊</span> Dashboard
+                </a>
+                <a href="donors.html" class="menu-item">
+                    <span class="menu-icon">👥</span> Donors Management
+                </a>
+                <a href="inventory.html" class="menu-item active">
+                    <span class="menu-icon">📦</span> Blood Inventory
+                </a>
+                <a href="requests.html" class="menu-item">
+                    <span class="menu-icon">🚨</span> Blood Requests
+                </a>
+                <a href="alerts.html" class="menu-item">
+                    <span class="menu-icon">🔔</span> System Alerts
+                </a>
+                <a href="setting.html" class="menu-item">
+                    <span class="menu-icon">⚙️</span> Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">👤</div>
+                <div class="user-info">
+                    <h4 id="sidebarAdminName">Dr. Ahmed Hassan</h4>
+                    <p>System Admin</p>
+                </div>
+                <a href="../index.html" class="btn-logout" title="Logout">🚪</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="main-header">
+                <div class="header-title">
+                    <h1>Blood Inventory Control</h1>
+                    <p class="welcome-msg">Real-time status of available blood types, storage units, and expiration dates.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-primary" id="updateStockBtn">🔄 Update Stock</button>
+                </div>
+            </header>
+
+            <section class="inventory-grid">
+                <div class="card stock-card status-stable">
+                    <div class="card-header">
+                        <span class="blood-type">A+</span>
+                        <span class="status-indicator">Stable</span>
+                    </div>
+                    <div class="stock-details">
+                        <h2><span id="count-Ap">0</span> <span>Bags</span></h2>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 70%;"></div>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="card stock-card status-critical">
+                    <div class="card-header">
+                        <span class="blood-type">O-</span>
+                        <span class="status-indicator animate-pulse">Critical Shortage</span>
+                    </div>
+                    <div class="stock-details">
+                        <h2><span id="count-On">0</span> <span>Bags</span></h2>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 10%;"></div>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="card stock-card status-stable">
+                    <div class="card-header">
+                        <span class="blood-type">B+</span>
+                        <span class="status-indicator">Stable</span>
+                    </div>
+                    <div class="stock-details">
+                        <h2><span id="count-Bp">0</span> <span>Bags</span></h2>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="card stock-card status-warning">
+                    <div class="card-header">
+                        <span class="blood-type">AB-</span>
+                        <span class="status-indicator">Low Stock</span>
+                    </div>
+                    <div class="stock-details">
+                        <h2><span id="count-ABn">0</span> <span>Bags</span></h2>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 25%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card stock-card status-stable">
+                    <div class="card-header">
+                        <span class="blood-type">A-</span>
+                        <span class="status-indicator">Stable</span>
+                    </div>
+                    <div class="stock-details">
+                        <h2><span id="count-An">0</span> <span>Bags</span></h2>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 50%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card stock-card status-stable">
+                    <div class="card-header">
+                        <span class="blood-type">B-</span>
+                        <span class="status-indicator">Stable</span>
+                    </div>
+                    <div class="stock-details">
+                        <h2><span id="count-Bn">0</span> <span>Bags</span></h2>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 50%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card stock-card status-stable">
+                    <div class="card-header">
+                        <span class="blood-type">AB+</span>
+                        <span class="status-indicator">Stable</span>
+                    </div>
+                    <div class="stock-details">
+                        <h2><span id="count-ABp">0</span> <span>Bags</span></h2>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 50%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card stock-card status-stable">
+                    <div class="card-header">
+                        <span class="blood-type">O+</span>
+                        <span class="status-indicator">Stable</span>
+                    </div>
+                    <div class="stock-details">
+                        <h2><span id="count-Op">0</span> <span>Bags</span></h2>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 50%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="storage-details-section card">
+                <h3>Detailed Storage Rows & Expiration Tracker</h3>
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Bag ID</th>
+                                <th>Blood Type</th>
+                                <th>Storage Location</th>
+                                <th>Donation Date</th>
+                                <th>Expiry Date</th>
+                                <th>Days Left</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#BAG-8821</td>
+                                <td><span class="blood-badge">A+</span></td>
+                                <td>Freezer Room 1 - Shelf B3</td>
+                                <td>2026-05-02</td>
+                                <td>2026-06-13</td>
+                                <td>28 Days</td>
+                                <td><span class="tag-fresh">Fresh</span></td>
+                            </tr>
+                            <tr>
+                                <td>#BAG-4410</td>
+                                <td><span class="blood-badge">O-</span></td>
+                                <td>Freezer Room 2 - Shelf A1</td>
+                                <td>2026-04-12</td>
+                                <td>2026-05-24</td>
+                                <td style="color: #ff3333; font-weight: bold;">8 Days</td>
+                                <td><span class="tag-expired-soon">Expiring Soon</span></td>
+                            </tr>
+                            <tr>
+                                <td>#BAG-9012</td>
+                                <td><span class="blood-badge">B+</span></td>
+                                <td>Freezer Room 1 - Shelf C2</td>
+                                <td>2026-05-10</td>
+                                <td>2026-06-21</td>
+                                <td>36 Days</td>
+                                <td><span class="tag-fresh">Fresh</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="../js/inventory.js"></script>
+
+</body>
+</html>

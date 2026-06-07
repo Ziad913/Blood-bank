@@ -1,0 +1,266 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body.login-body {
+    height: 100vh;
+    background: linear-gradient(#0f0f0f, #1a1a1a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* تأثير الإضاءة الخلفية (Glow Effects) باللون الأحمر العنابي */
+body.login-body::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: #7A1C1C;
+    filter: blur(150px);
+    opacity: 0.25;
+    top: -100px;
+    left: -100px;
+    pointer-events: none;
+}
+
+body.login-body::after {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: #A82424;
+    filter: blur(160px);
+    opacity: 0.18;
+    bottom: -120px;
+    right: -100px;
+    pointer-events: none;
+}
+
+/* CONTAINER الرئيسي للوجين */
+.login-container {
+    width: 850px;
+    height: 520px;
+    display: flex;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+/* الجانب الأيسر (الشاشه الشفافه الـ Glass) */
+.login-container .left-side {
+    flex: 1;
+    background: rgba(15, 15, 15, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    /* لدعم متصفحات سفاري */
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    color: white;
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    /* سنترة كل المحتوى الرئيسي في نصف الجانب الأيسر */
+}
+
+/* الحاوية الرئيسية للوجو والاسم (ترتيب رأسي متناسق) */
+.login-container .main-header-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* صندوق الأيقونة/اللوجو */
+.login-container .logo-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* تنسيق اللوجو الرئيسي الكبير المطور */
+.logo-icon img.main-logo {
+    margin-top: -90px;
+    width: 350px;
+    /* مقاس مثالي ومحترم للوجو رئيسي فوق الكلام */
+    height: 350px;
+    object-fit: contain;
+    /* عشان الصورة تحافظ على أبعادها وماتتمطش */
+    display: block;
+    filter: drop-shadow(0px 4px 12px rgba(168, 36, 36, 0.3));
+    /* توهج أحمر خفيف خلف اللوجو يدي عمق صايع */
+}
+
+/* كلمة Blood Bank اللي تحت اللوجو مباشرة */
+.login-container .left-side h1.logo-text {
+    font-size: 32px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    margin-top: -90px;
+    /* مسافة شياكة بين اللوجو والكلمة */
+    margin-bottom: 0;
+    color: #ffffff;
+}
+
+/* لو حابب تلون جزء من الكلمة (مثلاً كلمة Bank بالـ span) */
+.login-container .left-side h1.logo-text span {
+    color: #A82424;
+    /* اللون الأحمر الدموي المميز */
+}
+
+/* نص الترحيب */
+.login-container .welcome-text {
+    text-align: center;
+    font-size: 15px;
+    color: #eee;
+    margin-top: 20px;
+}
+
+.login-container .welcome-text p {
+    color: #aaa;
+    line-height: 1.6;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* الفوتر في نهاية الشاشة الشفافة */
+.login-container .footer-note {
+    font-size: 11px;
+    color: #666;
+    text-align: center;
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+}
+
+/* الجانب الأيمن الفيلدات */
+.login-container .right-side {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(10px);
+    padding: 45px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-container .right-side h2 {
+    margin-bottom: 5px;
+    font-size: 26px;
+    font-weight: 500;
+}
+
+.login-container .hint {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 25px;
+}
+
+.login-container .input-box {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.login-container .input-box label {
+    font-size: 12px;
+    color: #bbb;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.login-container .right-side input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    outline: none;
+    background: rgba(255, 255, 255, 0.07);
+    color: white;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.login-container .right-side input:focus {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #A82424;
+    box-shadow: 0 0 10px rgba(168, 36, 36, 0.3);
+}
+
+/* خيارات الفورم والروابط */
+.login-container .form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #ccc;
+    margin: 5px 0 15px;
+}
+
+.login-container .remember-me {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.login-container .remember-me input {
+    width: auto;
+    margin: 0;
+    cursor: pointer;
+}
+
+.login-container .right-side a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.login-container .right-side a:hover {
+    color: #A82424;
+}
+
+/* الزرار بعرض الصفحة */
+.login-container .right-side button {
+    width: 100%;
+    padding: 13px;
+    background: #7A1C1C;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(122, 28, 28, 0.2);
+}
+
+.login-container .right-side button:hover {
+    background: #A82424;
+    box-shadow: 0 4px 20px rgba(168, 36, 36, 0.4);
+}
+
+.login-container .contact-admin {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #777;
+}
+
+.login-container .contact-admin a {
+    color: #aaa;
+    font-weight: 500;
+}
+
+.login-container .contact-admin a:hover {
+    color: white;
+}

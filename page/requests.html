@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Bank - Blood Requests</title>
+    <link rel="stylesheet" href="../css/requests.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-icon">🩸</span>
+                <h2>Blood <span>Bank</span></h2>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <span class="menu-icon">📊</span> Dashboard
+                </a>
+                <a href="donors.html" class="menu-item">
+                    <span class="menu-icon">👥</span> Donors Management
+                </a>
+                <a href="inventory.html" class="menu-item">
+                    <span class="menu-icon">📦</span> Blood Inventory
+                </a>
+                <a href="requests.html" class="menu-item active">
+                    <span class="menu-icon">🚨</span> Blood Requests
+                </a>
+                <a href="alerts.html" class="menu-item">
+                    <span class="menu-icon">🔔</span> System Alerts
+                </a>
+                <a href="setting.html" class="menu-item">
+                    <span class="menu-icon">⚙️</span> Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">👤</div>
+                <div class="user-info">
+                    <h4 id="sidebarAdminName">Dr. Ahmed Hassan</h4>
+                    <p>System Admin</p>
+                </div>
+                <a href="../index.html" class="btn-logout" title="Logout">🚪</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="main-header">
+                <div class="header-title">
+                    <h1>Blood Requests Tracker</h1>
+                    <p class="welcome-msg">Manage emergency institutional requests and hospital blood distributions.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-primary" id="openModalBtn">➕ Create Blood Request</button>
+                    <div class="live-indicator">
+                        <span class="dot"></span> Live Feed
+                    </div>
+                </div>
+            </header>
+
+            <section class="requests-section card">
+                <h3>Incoming & Active Requests</h3>
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Hospital Name</th>
+                                <th>Patient Name</th>
+                                <th>Blood Type</th>
+                                <th>Bags Needed</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="requestsTableBody">
+                            
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="requestModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Create Emergency Blood Request</h3>
+                <button class="close-modal-btn" id="closeRequestModalBtn">&times;</button>
+            </div>
+
+            <form id="requestForm">
+                <div class="input-grid">
+                    <div class="input-box">
+                        <label>Hospital Name</label>
+                        <input type="text" id="reqHospital" placeholder="e.g. Assiut Children Hospital" required>
+                    </div>
+                    <div class="input-box">
+                        <label>Patient Full Name</label>
+                        <input type="text" id="reqPatient" placeholder="Enter patient's name" required>
+                    </div>
+                    
+                    <div class="input-grid-2col">
+                        <div class="input-box">
+                            <label>Blood Type Required</label>
+                            <select id="reqBloodType" required>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                            </select>
+                        </div>
+                        <div class="input-box">
+                            <label>Number of Bags</label>
+                            <input type="number" id="reqBags" min="1" max="10" placeholder="Qty" required>
+                        </div>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Priority Level</label>
+                        <select id="reqPriority" required>
+                            <option value="Immediate">Immediate (Emergency)</option>
+                            <option value="High Priority">High Priority</option>
+                            <option value="Normal">Normal</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn-submit-request">Submit Request 🚨</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/request.js" defer></script>
+</body>
+</html>
